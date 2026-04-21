@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MAJ AUTOS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+    }
+
+    h1 {color:#22c55e;}
+
+    .car {
+      background:#1e293b;
+      margin:15px;
+      padding:15px;
+      border-radius:10px;
+    }
+
+    img {
+      width:100%;
+      border-radius:10px;
+    }
+
+    button {
+      padding:10px 20px;
+      background:#22c55e;
+      border:none;
+      color:white;
+      border-radius:5px;
+      margin-top:10px;
+    }
+
+    input {
+      padding:10px;
+      margin:5px;
+      width:80%;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🚗 MAJ AUTOS</h1>
+<p>Buy Cars & Predict Prices</p>
+
+<h2>Available Cars</h2>
+
+<div class="car">
+  <img src="https://cdn.motor1.com/images/mgl/8w1pZ/s1/mercedes-c-class-2014.jpg">
+  <h3>Mercedes Benz C-Class 2014</h3>
+  <p>₦18,000,000</p>
+</div>
+
+<div class="car">
+  <img src="https://cdn.motor1.com/images/mgl/0ANw2/s1/2015-toyota-camry.jpg">
+  <h3>Toyota Camry 2015</h3>
+  <p>₦14,000,000</p>
+</div>
+
+<div class="car">
+  <img src="https://cdn.motor1.com/images/mgl/3kXqv/s1/bmw-m3-g80.jpg">
+  <h3>BMW M3 G80</h3>
+  <p>₦155,000,000</p>
+</div>
+
+<div class="car">
+  <img src="https://cdn.motor1.com/images/mgl/2xW9y/s1/mercedes-amg-e63.jpg">
+  <h3>Mercedes Benz E63 AMG</h3>
+  <p>₦50,000,000</p>
+</div>
+
+<a href="https://wa.me/2349021486590">
+  <button>📲 Contact on WhatsApp</button>
+</a>
+
+<h2>🔮 Car Price Predictor</h2>
+
+<input type="text" id="car" placeholder="Car Name"><br>
+<input type="number" id="year" placeholder="Year"><br>
+
+<button onclick="predict()">Predict Price</button>
+
+<p id="result"></p>
+
+<script>
+function predict(){
+  let year = document.getElementById("year").value;
+  let currentYear = 2025;
+  let age = currentYear - year;
+
+  let basePrice = 25000000;
+  let depreciation = age * 900000;
+
+  let price = basePrice - depreciation;
+
+  if(price < 2000000){
+    price = 2000000;
+  }
+
+  document.getElementById("result").innerHTML =
+    "Estimated Price: ₦" + price.toLocaleString();
+}
+</script>
+
+</body>
+</html>
